@@ -31,3 +31,14 @@ Il est ensuite possible d'ouvrir le fichier `tp1/index.html` dans un navigateur 
 - [ ] Editer le fichier `tp14.md` avec le contenu voulu
   - [ ] Si des pièces sont à joindre (comme des images), les placer dans `docs/tp14/`,
 - [ ] Générer le TP au format codelabs avec `$> claat export tp14.md` ou `$> make instructions`.
+
+## Schémas mermaid
+
+claat n'affiche pas les blocs `mermaid` : ils apparaissent comme du texte brut dans les pages générées. Les schémas sont donc insérés comme images PNG, avec leur source `.mmd` à côté dans `docs/tpN/`.
+
+Pour régénérer une image après avoir modifié sa source :
+
+```bash
+cd TP_instructions/docs/tp6;
+npx -y @mermaid-js/mermaid-cli -i schema_worker_uvicorn.mmd -o schema_worker_uvicorn.png -s 3 -b white;
+```

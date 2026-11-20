@@ -125,27 +125,7 @@ Relancer les temps sur les méthodes de sync et non-blocking.
 
 Le schéma ci-dessous montre, pour un worker uvicorn, qui exécute chaque type de route :
 
-```mermaid
-flowchart TB
-    Client["Client (curl)"]
-
-    subgraph W1["Worker uvicorn"]
-        Route1["/blocking, /nonblocking<br/>(async def)"]
-        Route2["/sync<br/>(def)"]
-
-        Route1 -->|"exécuté directement par"| EL1["Event loop asyncio<br/>1 seul thread"]
-        Route2 -->|"délégué à"| TP1
-
-        subgraph TP1["Threadpool"]
-            direction LR
-            T1a["Thread 1"]
-            T1b["Thread 2"]
-            T1c["Thread N"]
-        end
-    end
-
-    Client --> W1
-```
+![Schéma d'un worker uvicorn : event loop et threadpool](docs/tp6/schema_worker_uvicorn.png)
 
 Points clés à retenir :
 - Le client appelle une route, qui détermine ensuite **où** elle va s'exécuter : `/blocking` et `/nonblocking` sont des coroutines (`async def`), donc l'event loop les exécute lui-même, sur son unique thread. `/sync` est une fonction classique (`def`), donc elle est déléguée à un thread du threadpool.
